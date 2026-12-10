@@ -4,16 +4,14 @@
   "description": "AJ Power Gas Station Management System",
   "main": "index.php",
   "scripts": {
-    "dev": "npm run watch",
-    "watch": "tailwindcss -i ./assets/css/input.css -o ./assets/css/style.css --watch",
-    "build": "tailwindcss -i ./assets/css/input.css -o ./assets/css/style.css --minify",
+    "dev": "echo 'No build needed for deployment'",
+    "build": "echo 'CSS is pre-compiled'",
     "lint": "prettier --write '**/*.{php,js,css,md}'"
   },
   "dependencies": {
     "chart.js": "^4.4.0"
   },
   "devDependencies": {
-    "tailwindcss": "^3.3.0",
     "prettier": "^3.0.0"
   }
 }
