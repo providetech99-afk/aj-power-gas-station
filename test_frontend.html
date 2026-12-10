@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Frontend Data Fetching</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #4CAF50; color: white; }
+        .loading { color: blue; }
+        .error { color: red; }
+        .success { color: green; }
+        pre { background: #f4f4f4; padding: 10px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>Frontend Data Fetching Test</h1>
+    
+    <h2>Test 1: Fetch Customers Data</h2>
+    <div id="customersStatus" class="loading">Loading...</div>
+    <table id="customersTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Code</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="customersTableBody">
+            <tr><td colspan="5" class="text-center">Loading...</td></tr>
+        </tbody>
+    </table>
+    
+    <h2>Test 2: Fetch Vouchers Data</h2>
+    <div id="vouchersStatus" class="loading">Loading...</div>
+    <table id="vouchersTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Code</th>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="vouchersTableBody">
+            <tr><td colspan="5" class="text-center">Loading...</td></tr>
+        </tbody>
+    </table>
+    
+    <h2>Test 3: API Response Details</h2>
+    <details>
+        <summary>Click to see Customers API Response</summary>
+        <pre id="customersResponseDetails">Loading...</pre>
+    </details>
+    
+    <details>
+        <summary>Click to see Vouchers API Response</summary>
+        <pre id="vouchersResponseDetails">Loading...</pre>
+    </details>
+    
+    <details>
+        <summary>Click to see Loyalty Cards API Response</summary>
+        <pre id="cardsResponseDetails">Loading...</pre>
+    </details>
+
+    <script>
+        // Test loading data
+        async function testCustomersAPI() {
+            try {
+                const response = await fetch('./api/customers.php?action=list&page=1&per_page=10');
+                const result = await response.json();
+                
+                console.log('Customers API Response:', result);
+                document.getElementById('customersResponseDetails').textContent = JSON.stringify(result, null, 2);
+                
+                if (result.success && result.data && result.data.customers) {
+                    const tbody = document.getElementById('customersTableBody');
+                    tbody.innerHTML = result.data.customers.map(customer => `
+                        <tr>
+                            <td>${customer.id}</td>
+                            <td>${customer.customer_code}</td>
+                            <td>${customer.full_name}</td>
+                            <td>${customer.email || '-'}</td>
+                            <td>${customer.status}</td>
+                        </tr>
+                    `).join('');
+                    
+                    document.getElementById('customersStatus').className = 'success';
+                    document.getElementById('customersStatus').textContent = `✓ Loaded ${result.data.customers.length} customers`;
+                } else {
+                    throw new Error('Invalid response format');
+                }
+            } catch (error) {
+                console.error('Error loading customers:', error);
+                document.getElementById('customersStatus').className = 'error';
+                document.getElementById('customersStatus').textContent = `✗ Error: ${error.message}`;
+            }
+        }
+        
+        async function testVouchersAPI() {
+            try {
+                const response = await fetch('./api/vouchers.php?action=list&page=1&per_page=10');
+                const result = await response.json();
+                
+                console.log('Vouchers API Response:', result);
+                document.getElementById('vouchersResponseDetails').textContent = JSON.stringify(result, null, 2);
+                
+                if (result.success && result.data && result.data.vouchers) {
+                    const tbody = document.getElementById('vouchersTableBody');
+                    tbody.innerHTML = result.data.vouchers.map(voucher => `
+                        <tr>
+                            <td>${voucher.id}</td>
+                            <td>${voucher.voucher_code}</td>
+                            <td>${voucher.voucher_name}</td>
+                            <td>${voucher.voucher_type}</td>
+                            <td>${voucher.status}</td>
+                        </tr>
+                    `).join('');
+                    
+                    document.getElementById('vouchersStatus').className = 'success';
+                    document.getElementById('vouchersStatus').textContent = `✓ Loaded ${result.data.vouchers.length} vouchers`;
+                } else {
+                    throw new Error('Invalid response format');
+                }
+            } catch (error) {
+                console.error('Error loading vouchers:', error);
+                document.getElementById('vouchersStatus').className = 'error';
+                document.getElementById('vouchersStatus').textContent = `✗ Error: ${error.message}`;
+            }
+        }
+        
+        async function testCardsAPI() {
+            try {
+                const response = await fetch('./api/loyalty.php?action=list_cards&page=1&per_page=10');
+                const result = await response.json();
+                
+                console.log('Loyalty Cards API Response:', result);
+                document.getElementById('cardsResponseDetails').textContent = JSON.stringify(result, null, 2);
+            } catch (error) {
+                console.error('Error loading cards:', error);
+                document.getElementById('cardsResponseDetails').textContent = `✗ Error: ${error.message}`;
+            }
+        }
+        
+        // Run tests
+        window.addEventListener('load', function() {
+            testCustomersAPI();
+            testVouchersAPI();
+            testCardsAPI();
+        });
+    </script>
+</body>
+</html>

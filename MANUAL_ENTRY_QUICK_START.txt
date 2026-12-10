@@ -1,0 +1,149 @@
+╔════════════════════════════════════════════════════════════════╗
+║           MANUAL ENTRY ONLY - QUICK START GUIDE              ║
+╚════════════════════════════════════════════════════════════════╝
+
+
+✅ QR CODE CAMERA SCANNING REMOVED
+
+REMAINING: Manual entry only (simpler & faster)
+
+
+═══════════════════════════════════════════════════════════════════
+
+
+TWO WAYS TO SCAN CARDS:
+
+Option 1: Cashier QR Scanner Page
+  1. Go to: Cashier → QR Code Scanner
+  2. Type: LC-2024-00001
+  3. Press: ENTER
+  4. Done! ✅
+
+Option 2: Admin POS Page
+  1. Go to: Admin → Point of Sale
+  2. Click: Blue "Scan" button
+  3. Enter: LC-2024-00001
+  4. Done! ✅
+
+
+═══════════════════════════════════════════════════════════════════
+
+
+COMPLETE WORKFLOW:
+
+Scan Card:
+  Type card number → Press ENTER → Customer appears ✅
+
+Apply Points:
+  Enter amount → Press ENTER → Points applied ✅
+
+
+═══════════════════════════════════════════════════════════════════
+
+
+WHAT CHANGED:
+
+Before:
+  ❌ Camera button
+  ❌ Video preview
+  ❌ Camera scanning
+  ✅ Manual entry
+
+After:
+  ✅ Manual entry ONLY
+  ✅ Simpler UI
+  ✅ Faster loading
+  ✅ More reliable
+
+
+═══════════════════════════════════════════════════════════════════
+
+
+BENEFITS:
+
+✅ No camera permissions needed
+✅ Works on all devices (mobile too)
+✅ Faster than camera scanning
+✅ 100% reliable
+✅ Simpler interface
+✅ Smaller file size
+
+
+═══════════════════════════════════════════════════════════════════
+
+
+TESTING:
+
+1. Clear cache: Ctrl + Shift + R
+
+2. Test Cashier Scanner:
+   Type: LC-2024-00001
+   Press: ENTER
+   Result: Customer appears ✅
+
+3. Test POS:
+   Click: Scan button
+   Enter: LC-2024-00001
+   Result: Customer appears ✅
+
+4. Test Points:
+   Enter: 1000
+   Press: ENTER
+   Result: Points applied ✅
+
+
+═══════════════════════════════════════════════════════════════════
+
+
+FILES CHANGED:
+
+✅ cashier/qr-scanner.php
+   - Removed all camera code
+   - Kept manual entry
+   - ~100 lines removed
+
+✅ admin/pos.php
+   - Removed QR modal
+   - Added prompt dialog
+   - ~250 lines removed
+
+
+═══════════════════════════════════════════════════════════════════
+
+
+QUICK REFERENCE:
+
+Cashier Scanner:
+  Field: "Card Number / QR Code"
+  Action: Type and press ENTER
+  
+POS Page:
+  Button: Blue "Scan" button
+  Action: Click → Enter number → OK
+
+
+═══════════════════════════════════════════════════════════════════
+
+
+NO MORE:
+
+❌ Camera button
+❌ Video preview
+❌ Camera permissions
+❌ Library dependencies
+❌ Camera not working errors
+
+
+ONLY:
+
+✅ Type card number
+✅ Press ENTER
+✅ Instant results
+
+
+═══════════════════════════════════════════════════════════════════
+
+STATUS: ✅ COMPLETE & READY
+
+Manual entry is now the only method.
+Simpler, faster, more reliable!

@@ -1,0 +1,92 @@
+═══════════════════════════════════════════════════════════════
+  QR CODE SCANNER - QUICK FIX SUMMARY
+═══════════════════════════════════════════════════════════════
+
+🔴 PROBLEM: QR scanning was not functioning
+
+🟢 ROOT CAUSES IDENTIFIED & FIXED:
+
+  1. ❌ Wrong API Endpoint Called
+     OLD: /api/qr_scanner.php (doesn't exist)
+     NEW: /api/qrcode_simple.php ✅
+
+  2. ❌ Wrong Action Parameter Format
+     OLD: ?action=scan_card in URL
+     NEW: {action: 'scan_card'} in POST body ✅
+
+  3. ❌ Manual Input Not Triggering Scan
+     OLD: .addEventListener('change', ...) - only on blur
+     NEW: .addEventListener('keypress', ...) - on Enter key ✅
+
+  4. ❌ Points Apply Used Wrong Endpoint
+     OLD: /api/qr_scanner.php?action=apply_points_to_transaction
+     NEW: /api/qrcode_simple.php with action='apply_points' ✅
+
+═══════════════════════════════════════════════════════════════
+
+📝 HOW TO USE (after fix):
+
+  CASHIER SCANNER (Easiest Method):
+  ✓ Go to: Cashier > QR Code Scanner
+  ✓ Type card number: LC-2024-00001
+  ✓ Press Enter
+  ✓ Customer info appears instantly
+
+  ADMIN POS:
+  ✓ Go to: Admin > Point of Sale
+  ✓ Click blue "Scan" button
+  ✓ Type or scan card number
+  ✓ Customer appears in left panel
+
+═══════════════════════════════════════════════════════════════
+
+✅ FILES UPDATED:
+
+  1. cashier/qr-scanner.php
+     - Fixed event listener (keypress instead of change)
+     - Fixed API endpoint (qrcode_simple.php)
+     - Fixed POST body format (include action)
+
+  2. admin/pos.php
+     - Fixed API endpoint (qrcode_simple.php)
+     - Fixed POST body format (include action)
+
+  3. api/qrcode_simple.php
+     - Added support for POST action parameter
+     - Added request logging
+
+═══════════════════════════════════════════════════════════════
+
+🧪 TEST IT NOW:
+
+  1. Open browser to your AJ Power Gas Station app
+  2. Go to: Cashier > QR Code Scanner
+  3. Type: LC-2024-00001 (or any valid card number)
+  4. Press Enter
+  5. Should see customer name, code, and points
+
+  If it works → ✅ Success! Scanning is functional
+  If not → Check browser console (F12) for errors
+
+═══════════════════════════════════════════════════════════════
+
+📋 DATABASE CHECK:
+
+  To verify cards exist in your system:
+
+  MySQL Command:
+  SELECT card_number, status FROM loyalty_cards LIMIT 10;
+
+  Should show cards like: LC-2024-00001, LC-2024-00002, etc.
+
+═══════════════════════════════════════════════════════════════
+
+💡 QUICK TIPS:
+
+  • Manual entry (typing) is PRIMARY method - most reliable
+  • Camera scanning is optional secondary method
+  • Always works now whether camera works or not
+  • Check browser console (F12) for detailed debug info
+  • Check XAMPP Apache logs for server-side errors
+
+═══════════════════════════════════════════════════════════════

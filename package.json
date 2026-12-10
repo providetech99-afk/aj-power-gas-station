@@ -1,0 +1,20 @@
+{
+  "name": "aj-power-gas-station",
+  "version": "1.0.0",
+  "description": "AJ Power Gas Station Management System",
+  "main": "index.php",
+  "scripts": {
+    "dev": "npm run watch",
+    "watch": "tailwindcss -i ./assets/css/input.css -o ./assets/css/style.css --watch",
+    "build": "tailwindcss -i ./assets/css/input.css -o ./assets/css/style.css --minify",
+    "lint": "prettier --write '**/*.{php,js,css,md}'"
+  },
+  "dependencies": {
+    "chart.js": "^4.4.0",
+    "lucide": "^0.263.1"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.3.0",
+    "prettier": "^3.0.0"
+  }
+}

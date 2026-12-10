@@ -1,0 +1,168 @@
+╔════════════════════════════════════════════════════════════════╗
+║          "INVALID ACTION" ERROR - IMMEDIATE FIX GUIDE          ║
+╚════════════════════════════════════════════════════════════════╝
+
+
+ERROR MESSAGE:
+  ❌ Error: Invalid action
+
+
+ROOT CAUSE:
+  Backend wasn't extracting "action" parameter from JSON POST body
+
+
+FIX APPLIED:
+  ✅ Updated api/qrcode_simple.php to properly parse JSON POST
+
+
+═══════════════════════════════════════════════════════════════════
+
+
+WHAT TO DO NOW:
+
+1. CLEAR BROWSER CACHE
+   Press: Ctrl + Shift + R  (or Cmd + Shift + R on Mac)
+   This forces browser to load latest JavaScript
+
+
+2. REFRESH THE PAGE
+   Go to: Cashier → QR Code Scanner
+   The page should reload
+
+
+3. TRY AGAIN
+   Type: LC-2024-00001
+   Press: ENTER
+
+   Expected: Customer name and points appear
+
+
+═══════════════════════════════════════════════════════════════════
+
+
+VERIFY THE FIX:
+
+Open Browser Developer Tools:  F12
+
+Go to: Console tab
+
+Type card number and press Enter
+
+Look for these messages (in order):
+  ✅ "Processing QR data: LC-2024-00001"
+  ✅ "Sending scan request with card_number: LC-2024-00001"
+  ✅ "API Response Status: 200"
+  ✅ "API Response Data: {success: true, data: {...}}"
+  ✅ "Card info displayed successfully"
+
+If you see these → FIX WORKED! ✅
+
+
+═══════════════════════════════════════════════════════════════════
+
+
+IF STILL NOT WORKING:
+
+Check Network Tab (F12 → Network):
+
+  1. Clear network tab
+  2. Type card and press Enter
+  3. Look for POST request to "qrcode_simple.php"
+  4. Click on request
+  5. Check Request body:
+     Should show: {
+       "action": "scan_card",
+       "card_number": "LC-2024-00001"
+     }
+  6. Check Response:
+     Status: 200
+     Body: {success: true, data: {...}}
+
+
+═══════════════════════════════════════════════════════════════════
+
+
+TECHNICAL DETAILS:
+
+The fix changes how the backend reads the POST data:
+
+BEFORE (Wrong):
+  $action = $_GET['action'] ?? $_POST['action'] ?? '';
+  Problem: $_POST is empty for JSON requests
+
+
+AFTER (Correct):
+  $rawInput = file_get_contents('php://input');
+  $data = json_decode($rawInput, true);
+  $action = $data['action'] ?? null;
+  
+  Now properly extracts from JSON
+
+
+═══════════════════════════════════════════════════════════════════
+
+
+FILES MODIFIED:
+
+  ✅ api/qrcode_simple.php
+     - Fixed action extraction from POST JSON body
+     - Added detailed error logging
+     - Added debugging information
+
+
+═══════════════════════════════════════════════════════════════════
+
+
+QUICK CHECKLIST:
+
+□ Clear browser cache (Ctrl+Shift+R)
+□ Refresh QR Scanner page
+□ Type card number
+□ Press ENTER
+□ See customer info
+□ ✅ Done!
+
+
+═══════════════════════════════════════════════════════════════════
+
+
+HELP & DOCUMENTATION:
+
+For detailed troubleshooting:
+  → QR_SCANNER_INVALID_ACTION_FIX.md
+
+For general testing guide:
+  → QR_SCANNER_TEST_GUIDE.md
+
+For quick reference:
+  → QR_SCANNER_QUICK_REFERENCE.txt
+
+
+═══════════════════════════════════════════════════════════════════
+
+
+KEY POINTS:
+
+✓ The fix is in place (api/qrcode_simple.php)
+✓ No database changes needed
+✓ No file downloads needed
+✓ Just refresh browser cache and try again
+
+✓ If still not working, check Network tab (F12)
+✓ Verify JSON is being sent correctly
+✓ Verify response status is 200
+
+═══════════════════════════════════════════════════════════════════
+
+
+EXPECTED BEHAVIOR AFTER FIX:
+
+Before: Nothing happens, error "Invalid action"
+After:  Type card → Press Enter → Customer appears instantly ✅
+
+
+═══════════════════════════════════════════════════════════════════
+
+STATUS: ✅ FIX APPLIED - READY TO TEST
+
+Try it now and report results!

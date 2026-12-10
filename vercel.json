@@ -1,0 +1,41 @@
+{
+  "version": 2,
+  "framework": "php",
+  "functions": {
+    "api/**/*.php": {
+      "runtime": "php:8.1"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.php"
+    }
+  ],
+  "env": {
+    "DB_HOST": "@supabase_db_host",
+    "DB_USER": "@supabase_db_user",
+    "DB_PASS": "@supabase_db_pass",
+    "DB_NAME": "@supabase_db_name",
+    "DB_PORT": "@supabase_db_port",
+    "DB_TYPE": "pgsql",
+    "APP_ENV": "production",
+    "TIMEZONE": "Asia/Manila"
+  },
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    }
+  ],
+  "regions": ["sin1"]
+}

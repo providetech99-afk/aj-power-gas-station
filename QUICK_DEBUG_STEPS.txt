@@ -1,0 +1,220 @@
+═══════════════════════════════════════════════════════════════════
+   QUICK DEBUG GUIDE - Add/Edit Fuel Type Not Working
+═══════════════════════════════════════════════════════════════════
+
+STEP 1: TEST BROWSER CONSOLE
+─────────────────────────────
+1. Go to: Admin → Fuel Inventory
+2. Press: F12 (opens Developer Tools)
+3. Click: Console tab
+4. Click: "Add Fuel Type" button
+5. LOOK FOR: Console messages that start with "Add Fuel Type button clicked"
+6. SCREENSHOT: The console output
+
+   Expected messages:
+   ✓ "Add Fuel Type button clicked"
+   ✓ "submitFuelType called with ID: "
+   ✓ "Form data prepared: {...}"
+   ✓ "Response status: 200"
+   ✓ "Response result: {...}"
+
+
+STEP 2: TEST DATABASE
+──────────────────────
+1. Go to: http://localhost/phpmyadmin
+2. Click: aj_power_gas_station (database name)
+3. Click: fuel_types (table)
+4. LOOK FOR: List of fuel types (Diesel, Gasoline, etc.)
+5. If empty: Database is NOT set up properly
+
+   Expected: At least 4 fuel types listed
+   - Unleaded 91
+   - Unleaded 95
+   - Unleaded 97
+   - Diesel
+
+
+STEP 3: TEST API DIRECTLY
+─────────────────────────
+1. Open: http://localhost/aj-power-gas-station/test-fuel-api.php
+2. LOOK FOR: Green "✓" checkmarks
+3. CHECK: "Fuel Types List" section shows fuel types
+4. CLICK: "Run Add Test" button (bottom section)
+5. EXPECT: Green success message
+
+   If RED X marks appear:
+   - Database is not connecting
+   - MySQL service not running
+   - Database tables missing
+
+
+STEP 4: CHECK PHP ERROR LOG
+────────────────────────────
+1. Open file: C:\xampp\apache\logs\error.log
+2. SCROLL TO: Bottom of file
+3. LOOK FOR: Recent errors (from today)
+4. Search for: "addFuelType" or "updateFuelType"
+5. LOOK FOR: "Received data:" messages
+
+   These indicate the API was called.
+   If not there: JavaScript is not calling the API.
+
+
+STEP 5: FILL FORM CORRECTLY
+────────────────────────────
+When testing Add or Edit:
+
+REQUIRED FIELDS (all must be filled):
+  ✓ Fuel Type Name: (text, e.g., "Premium Diesel")
+  ✓ Minimum Stock: (number, e.g., 1000)
+  ✓ Current Price: (number, e.g., 55.50)
+  ✓ Status: (dropdown, select "Active" or "Inactive")
+  ✓ Initial Stock: (only for Add, e.g., 5000)
+
+DO NOT:
+  ✗ Leave any required field empty
+  ✗ Use negative numbers
+  ✗ Use special characters in name
+  ✗ Use duplicate fuel type names
+
+
+STEP 6: VERIFY RESPONSE
+────────────────────────
+In browser console (F12 > Console), look for:
+
+SUCCESS (green):
+  "Response result: {success: true, message: 'Fuel type added successfully!', data: {...}}"
+
+FAILURE (red):
+  "Response result: {success: false, message: 'Fuel type already exists', data: null}"
+
+Possible error messages:
+  - "Fuel type already exists" → Use different name
+  - "Missing or invalid required fields" → Fill all fields
+  - "Unauthorized" → Log in as admin
+  - "Error adding fuel type: ..." → Check PHP error logs
+
+
+═══════════════════════════════════════════════════════════════════
+   TROUBLESHOOTING FLOWCHART
+═══════════════════════════════════════════════════════════════════
+
+START: Try to Add/Edit Fuel Type
+  │
+  ├─→ No console messages?
+  │   └─→ Issue: JavaScript not running
+  │       Fix: Refresh page, check browser console for errors
+  │
+  ├─→ Console shows "Response status: 401"?
+  │   └─→ Issue: Not logged in
+  │       Fix: Log in as admin user
+  │
+  ├─→ Console shows error message in response?
+  │   └─→ Check error message:
+  │       • "Fuel type already exists" → Use unique name
+  │       • "Missing fields" → Fill all required fields
+  │       • "Unauthorized" → Log in as admin
+  │
+  ├─→ No response in console at all?
+  │   └─→ Issue: API not receiving request
+  │       Fix: Check PHP error log (Step 4)
+  │       Fix: Restart XAMPP
+  │
+  └─→ Success! 
+      ✓ Message shows "Fuel type added/updated successfully!"
+      ✓ Modal closes
+      ✓ Grid refreshes
+      ✓ New fuel type appears
+
+
+═══════════════════════════════════════════════════════════════════
+   ONE-LINER TESTS (Copy-paste in browser console F12 > Console)
+═══════════════════════════════════════════════════════════════════
+
+Check if modal exists:
+  document.getElementById('fuelTypeModal') ? console.log('✓ Modal exists') : console.log('✗ Modal NOT found')
+
+Check if form exists:
+  document.getElementById('fuelTypeForm') ? console.log('✓ Form exists') : console.log('✗ Form NOT found')
+
+Open modal:
+  openModal('fuelTypeModal')
+
+Close modal:
+  closeModal('fuelTypeModal')
+
+Check all fuels loaded:
+  console.log('Fuels count:', allFuels.length, 'First fuel:', allFuels[0])
+
+Check form values:
+  console.log({name: document.getElementById('fuelTypeName').value, minStock: document.getElementById('minimumStock').value, price: document.getElementById('currentPrice').value})
+
+Submit form manually:
+  submitFuelType()
+
+
+═══════════════════════════════════════════════════════════════════
+   FILES TO REVIEW
+═══════════════════════════════════════════════════════════════════
+
+For detailed debugging:
+  • C:\xampp\htdocs\aj-power-gas-station\DEBUG_ADD_EDIT_FUEL_TYPE.md
+  • C:\xampp\htdocs\aj-power-gas-station\FUEL_TYPE_FIX_SUMMARY.md
+
+To test API:
+  • http://localhost/aj-power-gas-station/test-fuel-api.php
+
+PHP Error Logs:
+  • C:\xampp\apache\logs\error.log
+
+Admin Panel:
+  • Admin → Fuel Inventory
+
+
+═══════════════════════════════════════════════════════════════════
+   WHAT'S NEW IN THE FIX
+═══════════════════════════════════════════════════════════════════
+
+✓ Added console logging to JavaScript functions
+✓ Added error logging to PHP API functions
+✓ Created test script (test-fuel-api.php)
+✓ Created debugging guide (DEBUG_ADD_EDIT_FUEL_TYPE.md)
+✓ Created summary document (FUEL_TYPE_FIX_SUMMARY.md)
+✓ Fixed HTML duplicate ID attributes
+✓ Fixed button type attributes
+✓ Added comprehensive error handling
+
+All files modified:
+  • admin/fuel-inventory.php (enhanced logging)
+  • api/fuel.php (enhanced logging)
+
+
+═══════════════════════════════════════════════════════════════════
+   RESTART XAMPP IF NEEDED
+═══════════════════════════════════════════════════════════════════
+
+If nothing works:
+1. Click XAMPP Control Panel icon
+2. Stop Apache (if running)
+3. Stop MySQL (if running)
+4. Wait 3 seconds
+5. Start MySQL first
+6. Start Apache
+7. Wait 5 seconds
+8. Try again
+
+
+═══════════════════════════════════════════════════════════════════
+   Need Help?
+═══════════════════════════════════════════════════════════════════
+
+Gather this information:
+  1. Browser console output (F12 > Console, copy everything)
+  2. PHP error log (last 50 lines of C:\xampp\apache\logs\error.log)
+  3. Alert message shown on screen
+  4. Steps you took to trigger the issue
+  5. Expected vs actual behavior
+
+Then check: DEBUG_ADD_EDIT_FUEL_TYPE.md for the full guide
+
+═══════════════════════════════════════════════════════════════════

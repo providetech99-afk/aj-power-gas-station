@@ -1,0 +1,282 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                 LOYALTY & VOUCHER REDEMPTIONS SYSTEM                          ║
+║                        VISUAL PROCESS GUIDE                                   ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ STEP 1: NAVIGATE TO REDEMPTIONS PAGE                                        │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  Admin Dashboard                                                            │
+│  ├─ Sidebar                                                                 │
+│  │  ├─ Dashboard                                                            │
+│  │  ├─ Customers                                                            │
+│  │  ├─ Products                                                             │
+│  │  ├─ Sales                                                                │
+│  │  ├─ Loyalty Cards                                                        │
+│  │  ├─ Loyalty Rules                                                        │
+│  │  ├─ Point Redemption ◄─── CLICK HERE                                     │
+│  │  ├─ Vouchers                                                             │
+│  │  └─ Loyalty Rewards                                                      │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ STEP 2: REDEMPTIONS PAGE LAYOUT                                              │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  ┌─────────────────────────────┬──────────────────────────────────────────┐ │
+│  │                             │                                          │ │
+│  │   LEFT PANEL                │      RIGHT PANEL                        │ │
+│  │   ───────────────────────   │      ─────────────────────────────────  │ │
+│  │                             │                                          │ │
+│  │  🔍 Customer Lookup        │   [Loyalty Rewards] [Vouchers] ◄─ Tabs  │ │
+│  │  ───────────────────        │   ─────────────────────────────────    │ │
+│  │  │ Search box          │    │                                          │ │
+│  │  │ ┌────────────────┐  │    │   ┌────────────┐  ┌────────────┐       │ │
+│  │  │ │Enter name/card │  │    │   │  Reward 1  │  │  Reward 2  │       │ │
+│  │  │ └────────────────┘  │    │   │ 50 pts req │  │ 100 pts req│       │ │
+│  │  │                      │    │   └────────────┘  └────────────┘       │ │
+│  │  │ ▼ Results            │    │   ┌────────────┐  ┌────────────┐       │ │
+│  │  │ • John Doe - 500 pts │    │   │  Reward 3  │  │  Reward 4  │       │ │
+│  │  │ • Jane Smith - 750p  │    │   │ 200 pts re │  │ 500 pts re │       │ │
+│  │  │                      │    │   └────────────┘  └────────────┘       │ │
+│  │  │ ◄─ Click to select   │    │                                          │ │
+│  │  │                      │    │   Selected Item:                        │ │
+│  │  └─ Customer Info ──────┐   │   ┌──────────────────┐                 │ │
+│  │    Name: John Doe       │   │   │ ✓ Reward Selected │                 │ │
+│  │    Card: LC-00001       │   │   │                  │                 │ │
+│  │    Points: 500 pts      │   │   │ 100 points will  │                 │ │
+│  │    [Clear Customer] ◄─┐ │   │   │ be deducted      │                 │ │
+│  │                        │ │   │   │                  │                 │ │
+│  │                        │ │   │   │ [Process] [Clear] │                │ │
+│  │                        │ │   │   └──────────────────┘                 │ │
+│  │                        │ │   │                                          │ │
+│  └─────────────────────────┴──────────────────────────────────────────────┘ │
+│                                                                              │
+│  ┌─────────────────────────────────────────────────────────────────────────┐ │
+│  │ BOTTOM: Recent Redemptions History                                     │ │
+│  ├─────────────────────────────────────────────────────────────────────────┤ │
+│  │ ┌───────┬──────────────┬──────────┬─────────────┬──────────┬────────┐  │ │
+│  │ │Type   │Date          │Customer  │Description  │Amount    │By      │  │ │
+│  │ ├───────┼──────────────┼──────────┼─────────────┼──────────┼────────┤  │ │
+│  │ │Points │Jan 15, 10:30 │John Doe  │Loyalty      │100 pts   │Admin   │  │ │
+│  │ │Voucher│Jan 15, 09:45 │Jane Smith│Voucher Code │₱50 disc  │Cashier │  │ │
+│  │ │Points │Jan 15, 08:20 │Mike Lore │Loyalty      │200 pts   │Admin   │  │ │
+│  │ └───────┴──────────────┴──────────┴─────────────┴──────────┴────────┘  │ │
+│  │  ◄ Previous  [1] [2] [3]  Next ►                                        │ │
+│  └─────────────────────────────────────────────────────────────────────────┘ │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ LOYALTY POINTS REDEMPTION FLOW                                               │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  Search Customer                                                            │
+│        ↓                                                                    │
+│  ┌─────────────────────────────┐                                           │
+│  │ Select from search results  │  ◄─ Dropdown list                         │
+│  │ • John Doe - 500 pts        │  ◄─ CLICK ONE                            │
+│  │ • Jane Smith - 750 pts      │                                           │
+│  └─────────────────────────────┘                                           │
+│        ↓                                                                    │
+│  Customer displayed in left panel                                          │
+│  - Name: John Doe                                                           │
+│  - Card: LC-00001                                                           │
+│  - Available Points: 500                                                    │
+│        ↓                                                                    │
+│  Stay on "Loyalty Rewards" tab                                              │
+│        ↓                                                                    │
+│  Select reward that fits customer's points                                  │
+│  ┌────────────────────┐  ┌────────────────────┐                            │
+│  │   ₱50 Reward       │  │   ₱100 Reward      │  ◄─ CLICK ONE             │
+│  │   50 points req    │  │   100 points req   │                            │
+│  │   Value: ₱50       │  │   Value: ₱100      │                            │
+│  └────────────────────┘  └────────────────────┘                            │
+│        ↓                                                                    │
+│  Item selected & displayed:                                                │
+│  ┌──────────────────────────────┐                                          │
+│  │ ✓ Selected: ₱100 Reward      │                                          │
+│  │ 100 points will be deducted  │                                          │
+│  └──────────────────────────────┘                                          │
+│        ↓                                                                    │
+│  CLICK "Process Redemption" button                                          │
+│        ↓                                                                    │
+│  Confirmation dialog:                                                       │
+│  ┌────────────────────────────────────────┐                                │
+│  │ Redeem "₱100 Reward"                   │                                │
+│  │ for 100 loyalty points?                │                                │
+│  │                                        │                                │
+│  │  [Cancel]  [Confirm] ◄─ CLICK THIS   │                                │
+│  └────────────────────────────────────────┘                                │
+│        ↓                                                                    │
+│  ✅ SUCCESS!                                                               │
+│        ↓                                                                    │
+│  Customer points updated:                                                   │
+│  - Before: 500 points                                                       │
+│  - Deducted: 100 points                                                     │
+│  - After: 400 points (displayed in left panel)                              │
+│        ↓                                                                    │
+│  New entry in Recent Redemptions:                                           │
+│  │ Points │ Jan 15, 11:30 │ John Doe │ ₱100 Reward │ 100 pts │ Admin │   │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ VOUCHER REDEMPTION FLOW                                                      │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  Search Customer                                                            │
+│        ↓                                                                    │
+│  Customer displayed (same as above)                                         │
+│        ↓                                                                    │
+│  CLICK "Vouchers" tab                                                       │
+│        ↓                                                                    │
+│  Right panel shows available vouchers:                                      │
+│  ┌────────────────────┐  ┌────────────────────┐                            │
+│  │   Special Offer    │  │   Spring Promo     │  ◄─ AVAILABLE VOUCHERS    │
+│  │   CODE-001         │  │   CODE-002         │                            │
+│  │   50% discount     │  │   ₱100 discount    │                            │
+│  │   Min: ₱500        │  │   Min: ₱1000       │                            │
+│  │   Exp: Dec 31,2024 │  │   Exp: Mar 31,2024 │                            │
+│  └────────────────────┘  └────────────────────┘                            │
+│  ◄─ CLICK A VOUCHER                                                         │
+│        ↓                                                                    │
+│  Item selected & displayed:                                                │
+│  ┌──────────────────────────────┐                                          │
+│  │ ✓ Selected: Special Offer    │                                          │
+│  │ CODE-001                     │                                          │
+│  │ 50% discount                 │                                          │
+│  └──────────────────────────────┘                                          │
+│        ↓                                                                    │
+│  CLICK "Process Redemption" button                                          │
+│        ↓                                                                    │
+│  Confirmation dialog:                                                       │
+│  ┌────────────────────────────────────────┐                                │
+│  │ Redeem voucher "Special Offer"?        │                                │
+│  │ CODE-001                               │                                │
+│  │                                        │                                │
+│  │  [Cancel]  [Confirm] ◄─ CLICK THIS   │                                │
+│  └────────────────────────────────────────┘                                │
+│        ↓                                                                    │
+│  ✅ SUCCESS!                                                               │
+│        ↓                                                                    │
+│  New entry in Recent Redemptions:                                           │
+│  │ Voucher│ Jan 15, 11:35 │ John Doe │ Special Offer│ 50% disc  │ Admin │  │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ COMMON ERROR SCENARIOS                                                       │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  ERROR 1: Trying to redeem without selecting customer                       │
+│  ─────────────────────────────────────────────────────────                  │
+│  Action: Click on reward card without selecting customer                    │
+│  Result: 🚨 "Please select a customer first"                                 │
+│  Fix:    1. Use search box to find customer                                 │
+│          2. Click customer in dropdown                                      │
+│          3. Try again                                                       │
+│                                                                              │
+│  ERROR 2: Customer doesn't have enough points                               │
+│  ──────────────────────────────────────────────                             │
+│  Example:                                                                   │
+│    Customer: 50 points                                                      │
+│    Reward: ₱100 (100 points required)                                       │
+│  Result: 🚨 "Insufficient loyalty points"                                    │
+│  Fix:    1. Choose a lower point reward (requires less points)              │
+│          2. Or ask customer to earn more points                             │
+│                                                                              │
+│  ERROR 3: Voucher expired                                                   │
+│  ──────────────────────────                                                 │
+│  Example:                                                                   │
+│    Voucher: Valid until Jan 1, 2024                                         │
+│    Today: Jan 15, 2024                                                      │
+│  Result: 🚨 "Voucher expired"                                                │
+│  Fix:    1. Use active voucher (green checkmark shows valid)                │
+│          2. Check "Valid until" date                                        │
+│                                                                              │
+│  ERROR 4: Voucher usage limit reached                                       │
+│  ──────────────────────────────────────                                     │
+│  Result: 🚨 "Voucher usage limit reached"                                    │
+│  Fix:    1. Use different voucher                                           │
+│          2. Contact admin to extend limit                                   │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ DATA INTEGRITY & SAFETY                                                      │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  What happens after successful redemption?                                  │
+│  ─────────────────────────────────────────                                  │
+│                                                                              │
+│  LOYALTY POINTS:                                                            │
+│  ───────────────                                                            │
+│  1. Points deducted from customer balance                                    │
+│  2. Entry added to loyalty_redemptions table                                │
+│  3. Ledger entry created with before/after balance                          │
+│  4. Activity logged for audit trail                                         │
+│  5. All changes committed to database                                       │
+│                                                                              │
+│  Example:                                                                   │
+│    Before: John Doe - 500 points                                            │
+│    Redeem: 100 points                                                       │
+│    After:  John Doe - 400 points ✅                                         │
+│                                                                              │
+│  VOUCHERS:                                                                  │
+│  ────────                                                                   │
+│  1. Redemption recorded                                                     │
+│  2. Discount amount stored                                                  │
+│  3. Customer voucher usage count updated                                    │
+│  4. Global voucher usage count updated                                      │
+│  5. Activity logged for audit trail                                         │
+│  6. All changes committed to database                                       │
+│                                                                              │
+│  What if something goes wrong?                                              │
+│  ─────────────────────────────────                                          │
+│  - Database transaction automatically rolls back                            │
+│  - No changes are saved                                                     │
+│  - Error message displayed to user                                          │
+│  - Try again or contact administrator                                       │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ KEYBOARD SHORTCUTS & QUICK TIPS                                              │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  ⌨️  Shortcuts:                                                              │
+│  ──────────────                                                             │
+│  Tab (↹)      - Navigate between fields                                     │
+│  Enter (↩)    - Submit search / Select item                                 │
+│  Esc          - Close dropdown / Cancel operation                           │
+│                                                                              │
+│  💡 Tips:                                                                    │
+│  ──────                                                                     │
+│  - Type to search (auto-fills)                                              │
+│  - Click tab to switch between rewards & vouchers                           │
+│  - Hover over item for more details                                         │
+│  - Recent redemptions update automatically                                  │
+│  - Use pagination to see more history                                       │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+═════════════════════════════════════════════════════════════════════════════════
+Legend:
+  ◄─     = Click here / Direction to click
+  ✓      = Completed / Success
+  ✅     = Success status
+  🚨     = Error / Warning
+  │      = Connection / Flow
+  ↓      = Next step / Process flow
+  ───    = Section divider
+═════════════════════════════════════════════════════════════════════════════════
+
+Need more help? Check these resources:
+📄 REDEMPTIONS_USER_GUIDE.md ......... Complete step-by-step guide
+🔧 REDEMPTIONS_TECHNICAL_DETAILS.md .. For developers/administrators
+⚡ REDEMPTIONS_QUICK_REFERENCE.md ... Quick lookup card
+
+═════════════════════════════════════════════════════════════════════════════════

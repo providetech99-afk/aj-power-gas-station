@@ -1,0 +1,49 @@
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# PHP
+vendor/
+composer.lock
+*.log
+
+# Local config (use environment variables instead)
+config/database.php.local
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Node modules (if using npm)
+node_modules/
+package-lock.json
+
+# Build output
+dist/
+build/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Session files
+sessions/
+*.session
+
+# Cache
+cache/
+*.cache
+
+# Uploads (if any)
+uploads/*
+!uploads/.gitkeep
