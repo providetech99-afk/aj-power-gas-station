@@ -10,8 +10,7 @@
     "lint": "prettier --write '**/*.{php,js,css,md}'"
   },
   "dependencies": {
-    "chart.js": "^4.4.0",
-    "lucide": "^0.263.1"
+    "chart.js": "^4.4.0"
   },
   "devDependencies": {
     "tailwindcss": "^3.3.0",
